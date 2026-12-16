@@ -1,0 +1,16 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - ai_study_sahayak_client
+  - ai_study_sahayak_server
+  - ai_study_sahayak_flutter
+dependency_overrides:
+  relic_core: 2.1.0
+  relic_headers: 2.1.0
+  relic_io: 2.1.0
+  relic: 2.1.0
+  relic_native: 2.1.0

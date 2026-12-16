@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ai_study_sahayak
+      POSTGRES_PASSWORD: "pWCgFlO1TFZPTv8-8x5Xay-ywNCcv5xz"
+    volumes:
+      - ai_study_sahayak_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "46wWG8CEmN4rIgylVG58xP-6B_Txbllm"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ai_study_sahayak_test
+      POSTGRES_PASSWORD: "SaUNCMVjDUlbceuRqp83UEdKYoazJk7Y"
+    volumes:
+      - ai_study_sahayak_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "wH8QPZIcb2IJGAkex8o2BAM4aNgbfniC"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  ai_study_sahayak_data:
+  ai_study_sahayak_test_data:
