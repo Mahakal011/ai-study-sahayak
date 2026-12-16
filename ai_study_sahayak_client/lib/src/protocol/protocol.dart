@@ -11,13 +11,17 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:ai_study_sahayak_client/src/protocol/study_notes/study_note.dart'
+    as _i201s8su;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'study_notes/study_note.dart' as _i6pht7v6;
 export 'greetings/greeting.dart';
+export 'study_notes/study_note.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -34,13 +38,19 @@ class Protocol extends _isc.SerializationManager
         this,
         types: const [
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_i6pht7v6.StudyNote>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_i6pht7v6.StudyNote?>,
+          _isc.getType<List<_i201s8su.StudyNote>>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'Greeting',
+          'StudyNote',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -70,8 +80,20 @@ class Protocol extends _isc.SerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _i6pht7v6.StudyNote) {
+      return _i6pht7v6.StudyNote.fromJson(data) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i6pht7v6.StudyNote?>()) {
+      return (data != null ? _i6pht7v6.StudyNote.fromJson(data) : null) as T;
+    }
+    if (t == List<_i201s8su.StudyNote>) {
+      return (data as List)
+              .map((e) => deserialize<_i201s8su.StudyNote>(e))
+              .toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -89,6 +111,7 @@ class Protocol extends _isc.SerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
+      _i6pht7v6.StudyNote => 'StudyNote',
       _ => null,
     };
   }
@@ -108,6 +131,8 @@ class Protocol extends _isc.SerializationManager
     switch (data) {
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _i6pht7v6.StudyNote():
+        return 'StudyNote';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -132,6 +157,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'StudyNote') {
+      return deserialize<_i6pht7v6.StudyNote>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

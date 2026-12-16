@@ -18,6 +18,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../study_notes/study_note_endpoint.dart' as _ib2jfs31;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -48,6 +49,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'studyNote': _ib2jfs31.StudyNoteEndpoint()
+        ..initialize(
+          server,
+          'studyNote',
           null,
         ),
     };
@@ -367,6 +374,82 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['name'],
                   ),
+        ),
+      },
+    );
+    connectors['studyNote'] = _is.EndpointConnector(
+      name: 'studyNote',
+      endpoint: endpoints['studyNote']!,
+      methodConnectors: {
+        'addNote': _is.MethodConnector(
+          name: 'addNote',
+          params: {
+            'title': _is.ParameterDescription(
+              name: 'title',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'subject': _is.ParameterDescription(
+              name: 'subject',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'noteText': _is.ParameterDescription(
+              name: 'noteText',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['studyNote'] as _ib2jfs31.StudyNoteEndpoint)
+                  .addNote(
+                    session,
+                    params['title'],
+                    params['subject'],
+                    params['noteText'],
+                  ),
+        ),
+        'listNotes': _is.MethodConnector(
+          name: 'listNotes',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['studyNote'] as _ib2jfs31.StudyNoteEndpoint)
+                  .listNotes(session),
+        ),
+        'searchNotes': _is.MethodConnector(
+          name: 'searchNotes',
+          params: {
+            'query': _is.ParameterDescription(
+              name: 'query',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['studyNote'] as _ib2jfs31.StudyNoteEndpoint)
+                  .searchNotes(
+                    session,
+                    params['query'],
+                  ),
+        ),
+        'dailyTrick': _is.MethodConnector(
+          name: 'dailyTrick',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['studyNote'] as _ib2jfs31.StudyNoteEndpoint)
+                  .dailyTrick(session),
         ),
       },
     );

@@ -1,0 +1,15 @@
+### A study note with a doubt or learning point.
+class: StudyNote
+
+### Add the table key to persist this class to the database.
+table: study_note
+
+fields:
+  ### The title of the note.
+  title: String
+  ### The subject of the note.
+  subject: String
+  ### The doubt or note text.
+  noteText: String
+  ### When the note was created.
+  createdAt: DateTime

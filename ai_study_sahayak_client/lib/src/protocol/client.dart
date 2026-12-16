@@ -13,6 +13,8 @@
 import 'dart:async' as _ida;
 import 'package:ai_study_sahayak_client/src/protocol/greetings/greeting.dart'
     as _i06xague;
+import 'package:ai_study_sahayak_client/src/protocol/study_notes/study_note.dart'
+    as _i201s8su;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -370,6 +372,54 @@ class EndpointGreeting extends _isc.EndpointRef {
       );
 }
 
+/// Endpoint for managing study notes and providing daily study tricks.
+/// {@category Endpoint}
+class EndpointStudyNote extends _isc.EndpointRef {
+  EndpointStudyNote(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'studyNote';
+
+  /// Add a new study note to the database.
+  _ida.Future<_i201s8su.StudyNote> addNote(
+    String title,
+    String subject,
+    String noteText,
+  ) => caller.callServerEndpoint<_i201s8su.StudyNote>(
+    'studyNote',
+    'addNote',
+    {
+      'title': title,
+      'subject': subject,
+      'noteText': noteText,
+    },
+  );
+
+  /// Get all study notes, newest first.
+  _ida.Future<List<_i201s8su.StudyNote>> listNotes() =>
+      caller.callServerEndpoint<List<_i201s8su.StudyNote>>(
+        'studyNote',
+        'listNotes',
+        {},
+      );
+
+  /// Search for study notes by query (title, subject, or note text).
+  /// An empty query returns all notes.
+  _ida.Future<List<_i201s8su.StudyNote>> searchNotes(String query) =>
+      caller.callServerEndpoint<List<_i201s8su.StudyNote>>(
+        'studyNote',
+        'searchNotes',
+        {'query': query},
+      );
+
+  /// Return a daily study trick based on the current date.
+  _ida.Future<String> dailyTrick() => caller.callServerEndpoint<String>(
+    'studyNote',
+    'dailyTrick',
+    {},
+  );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -414,6 +464,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
+  late final EndpointStudyNote studyNote = EndpointStudyNote(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -421,6 +473,7 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'greeting': greeting,
+    'studyNote': studyNote,
   };
 
   @override
